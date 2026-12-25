@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+  <rect width="600" height="300" fill="#0f766e"/>
+  <circle cx="500" cy="60" r="110" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="80" cy="280" r="140" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="300" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="96" font-weight="bold" fill="#ffffff">SEC</text>
+  <text x="300" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.85">Conférence</text>
+</svg>

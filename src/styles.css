@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f6fa;
+  color: #1f2937;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+a {
+  color: #4f46e5;
+}
+
+/* petit bouton-lien réutilisé dans plusieurs pages */
+.btn-link {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 16px 12px 32px;
+  }
+}
