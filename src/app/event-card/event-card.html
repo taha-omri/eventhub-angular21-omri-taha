@@ -17,6 +17,7 @@
     </p>
 
     <div class="actions">
+      <a class="btn-link" [routerLink]="['/events', event().id]">Voir les détails</a>
       <button type="button" class="fav-btn" [class.active]="isFavorite()" (click)="onToggleFavorite()">
         @if (isFavorite()) {
           ★ Retirer des favoris
