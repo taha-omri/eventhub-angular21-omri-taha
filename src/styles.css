@@ -19,6 +19,11 @@ a {
   color: #4f46e5;
 }
 
+/* les boutons gardent la même police que le reste de la page */
+button {
+  font: inherit;
+}
+
 /* petit bouton-lien réutilisé dans plusieurs pages */
 .btn-link {
   display: inline-block;
