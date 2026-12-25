@@ -15,6 +15,7 @@ export class EventList {
   // ids des événements mis en favori
   favorites = signal<number[]>([]);
   favoritesCount = computed(() => this.favorites().length);
+  freeCount = computed(() => this.events().filter((e) => e.price === 0).length);
 
   // filtre : une catégorie, 'Tous' ou 'Favoris'
   categories = ['Tous', 'Atelier', 'Conférence', 'Rencontre', 'Compétition', 'Favoris'];

@@ -15,6 +15,7 @@ Tout se passe côté client : les événements sont écrits dans le code TypeScr
 | Angular CLI | 21.2 |
 | TypeScript | 5.9 |
 | Node.js | 22 ou plus récent |
+| Polices | @fontsource/inter, @fontsource/oswald |
 
 ## Installation et lancement
 
@@ -64,7 +65,7 @@ Les événements sont dans `data/events.data.ts` plutôt que directement dans Ev
 - **Routage** : `''` redirige vers `/events`, puis `/events`, `/events/:id`, `/about` et `**`. `<router-outlet>` dans le composant racine, `routerLink` et `routerLinkActive` dans le menu, `[routerLink]="['/events', event().id]"` dans chaque carte.
 - **Détail** : id récupéré avec `input()` grâce à `withComponentInputBinding()`, et message « Événement introuvable » pour un id inexistant.
 - **Lazy loading** : `About` chargé avec `loadComponent()`. Le build produit un fichier séparé `about`, téléchargé seulement à la première navigation vers `/about` (visible dans l'onglet Network).
-- **Mise en page** : cartes en grille responsive, utilisable sur ordinateur et sur téléphone.
+- **Mise en page** : header collant, bandeau d'accueil avec compteurs (événements, gratuits, favoris), cartes en grille responsive, utilisable sur ordinateur et sur téléphone. Palette rouge et gris foncé, polices Inter (texte) et Oswald (titres et étiquettes, via `@fontsource`).
 
 ## Tests manuels
 

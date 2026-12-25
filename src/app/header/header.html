@@ -1,8 +1,13 @@
 <header class="header">
-  <h1 class="logo">Event<span>Hub</span></h1>
+  <div class="inner">
+    <a class="logo" routerLink="/events">
+      <span class="logo-mark">E</span>
+      <span class="logo-text">Event<span>Hub</span></span>
+    </a>
 
-  <nav>
-    <a routerLink="/events" routerLinkActive="active">Événements</a>
-    <a routerLink="/about" routerLinkActive="active">À propos</a>
-  </nav>
+    <nav>
+      <a class="label" routerLink="/events" routerLinkActive="active">Événements</a>
+      <a class="label" routerLink="/about" routerLinkActive="active">À propos</a>
+    </nav>
+  </div>
 </header>

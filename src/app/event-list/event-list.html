@@ -1,33 +1,58 @@
-<section class="page">
-  <div class="top">
-    <div>
-      <h2>Nos événements</h2>
-      <p class="subtitle">Ateliers, conférences, rencontres et compétitions de l'association.</p>
-    </div>
-    <span class="counter">★ {{ favoritesCount() }} favori(s)</span>
+<section class="hero">
+  <div class="hero-text">
+    <p class="label kicker">Association étudiante · ESPRIT</p>
+    <h1>L'agenda de nos <span>événements</span></h1>
+    <p class="intro">Ateliers, conférences, rencontres et compétitions : trouvez une activité et gardez vos préférées en favoris.</p>
   </div>
 
+  <div class="stats">
+    <div class="stat">
+      <strong>{{ events().length }}</strong>
+      <span class="label">événements</span>
+    </div>
+    <div class="stat">
+      <strong>{{ freeCount() }}</strong>
+      <span class="label">gratuits</span>
+    </div>
+    <div class="stat highlight">
+      <strong>{{ favoritesCount() }}</strong>
+      <span class="label">favori(s)</span>
+    </div>
+  </div>
+</section>
+
+<div class="toolbar">
   <div class="filters">
     @for (category of categories; track category) {
       <button
         type="button"
+        class="pill label"
         [class.selected]="selectedCategory() === category"
         (click)="selectCategory(category)"
       >
-        {{ category }}
+        @if (category === 'Favoris') {
+          ♥ Favoris ({{ favoritesCount() }})
+        } @else {
+          {{ category }}
+        }
       </button>
     }
   </div>
+  <p class="result">{{ filteredEvents().length }} résultat(s)</p>
+</div>
 
-  <div class="grid">
-    @for (event of filteredEvents(); track event.id) {
-      <app-event-card
-        [event]="event"
-        [isFavorite]="isFavorite(event.id)"
-        (favoriteToggled)="toggleFavorite($event)"
-      />
-    } @empty {
-      <p class="empty">Aucun événement disponible</p>
-    }
-  </div>
-</section>
+<div class="grid">
+  @for (event of filteredEvents(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [isFavorite]="isFavorite(event.id)"
+      (favoriteToggled)="toggleFavorite($event)"
+    />
+  } @empty {
+    <div class="empty">
+      <p class="empty-icon">♡</p>
+      <p class="empty-title">Aucun événement disponible</p>
+      <p class="empty-hint">Essayez une autre catégorie ou ajoutez des événements à vos favoris.</p>
+    </div>
+  }
+</div>
