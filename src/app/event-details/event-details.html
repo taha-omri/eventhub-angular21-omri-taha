@@ -1,5 +1,5 @@
-<a class="btn-ghost" routerLink="/events">← Retour à la liste</a>
-
+<!-- navigation depuis le .ts avec le service Router -->
+<button type="button" class="btn-ghost" (click)="retour()">← Retour à la liste</button>
 @if (event()) {
   <article class="details">
     <div class="media">

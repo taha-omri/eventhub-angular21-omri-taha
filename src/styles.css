@@ -120,6 +120,11 @@ button {
   transition: color 0.2s;
 }
 
+button.btn-ghost {
+  border: none;
+  cursor: pointer;
+}
+
 .btn-ghost:hover {
   color: var(--brand-dark);
 }

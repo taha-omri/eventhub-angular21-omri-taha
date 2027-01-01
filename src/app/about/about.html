@@ -9,6 +9,15 @@
     <a class="btn" routerLink="/events">Découvrir les événements</a>
   </div>
 
+  <!-- routes enfants : /about/equipe et /about/contact s'affichent dans ce router-outlet -->
+  <div class="sub-pages">
+    <nav class="tabs">
+      <a class="pill label" routerLink="equipe" routerLinkActive="selected">Notre équipe</a>
+      <a class="pill label" routerLink="contact" routerLinkActive="selected">Nous contacter</a>
+    </nav>
+    <router-outlet />
+  </div>
+
   <div class="cards">
     <div class="card">
       <span class="num">01</span>
