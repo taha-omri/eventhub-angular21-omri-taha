@@ -141,12 +141,38 @@ h3 {
   font-size: 0.85rem;
 }
 
-.fav-state {
-  margin: 14px 0 0;
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
   padding-top: 10px;
   border-top: 1px solid var(--panel);
+}
+
+.fav-state {
+  margin: 0;
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+.delete-btn {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.delete-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .fav-state.on {

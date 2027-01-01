@@ -1,7 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { EventCard } from '../event-card/event-card';
-import { EVENTS } from '../data/events.data';
-import { EventItem } from '../models/event.model';
+import { EventService } from '../services/event.service';
 
 @Component({
   selector: 'app-event-list',
@@ -10,41 +9,40 @@ import { EventItem } from '../models/event.model';
   styleUrl: './event-list.css',
 })
 export class EventList {
-  events = signal<EventItem[]>(EVENTS);
-
-  // ids des événements mis en favori
-  favorites = signal<number[]>([]);
-  favoritesCount = computed(() => this.favorites().length);
-  freeCount = computed(() => this.events().filter((e) => e.price === 0).length);
+  // les données viennent du service, partagé par toutes les pages
+  eventService = inject(EventService);
 
   // filtre : une catégorie, 'Tous' ou 'Favoris'
-  categories = ['Tous', 'Atelier', 'Conférence', 'Rencontre', 'Compétition', 'Favoris'];
+  categories = ['Tous', 'Atelier', 'Conférence', 'Sport', 'Rencontre', 'Compétition', 'Favoris'];
   selectedCategory = signal('Tous');
 
-  // la liste affichée se recalcule toute seule quand le filtre ou les favoris changent
+  // la liste affichée se recalcule toute seule quand le filtre, la liste ou les favoris changent
   filteredEvents = computed(() => {
     const category = this.selectedCategory();
+    const events = this.eventService.events();
     if (category === 'Tous') {
-      return this.events();
+      return events;
     }
     if (category === 'Favoris') {
-      return this.events().filter((e) => this.favorites().includes(e.id));
+      return events.filter((e) => this.eventService.favorites().includes(e.id));
     }
-    return this.events().filter((e) => e.category === category);
+    return events.filter((e) => e.category === category);
   });
 
   selectCategory(category: string) {
     this.selectedCategory.set(category);
   }
 
-  isFavorite(id: number) {
-    return this.favorites().includes(id);
-  }
-
   // appelée quand une carte émet favoriteToggled
   toggleFavorite(id: number) {
-    this.favorites.update((list) =>
-      list.includes(id) ? list.filter((x) => x !== id) : [...list, id],
-    );
+    this.eventService.toggleFavorite(id);
+  }
+
+  // appelée quand une carte émet deleteRequested
+  deleteEvent(id: number) {
+    const event = this.eventService.getEventById(id);
+    if (event && confirm(`Supprimer « ${event.title} » ?`)) {
+      this.eventService.deleteEvent(id);
+    }
   }
 }

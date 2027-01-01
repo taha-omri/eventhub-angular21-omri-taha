@@ -1,9 +1,8 @@
+import { Injectable, computed, signal } from '@angular/core';
 import { EventItem } from '../models/event.model';
 
-// Les données sont écrites directement dans le code (pas d'API demandée).
-// Le tableau est dans un fichier à part pour que EventList et EventDetails
-// lisent exactement les mêmes événements.
-export const EVENTS: EventItem[] = [
+// Les six événements de départ (gardés en mémoire, remis à zéro au rechargement)
+const INITIAL_EVENTS: EventItem[] = [
   {
     id: 1,
     title: 'Atelier TypeScript',
@@ -71,3 +70,48 @@ export const EVENTS: EventItem[] = [
       "Par équipes de quatre, imaginez et développez une application en 24 heures. Repas compris et prix pour l'équipe gagnante.",
   },
 ];
+
+// Service fourni à la racine : une seule instance pour toute l'application.
+// C'est la source unique des données : la liste, le détail et le formulaire
+// lisent et modifient les mêmes Signals.
+@Injectable({ providedIn: 'root' })
+export class EventService {
+  // état privé : seules les méthodes du service peuvent le modifier
+  private _events = signal<EventItem[]>(INITIAL_EVENTS);
+  private _favorites = signal<number[]>([]);
+
+  // versions en lecture seule pour les composants
+  events = this._events.asReadonly();
+  favorites = this._favorites.asReadonly();
+
+  // indicateurs recalculés automatiquement
+  eventCount = computed(() => this._events().length);
+  favoriteCount = computed(() => this._favorites().length);
+  freeEventCount = computed(() => this._events().filter((e) => e.price === 0).length);
+
+  getEventById(id: number) {
+    return this._events().find((e) => e.id === id);
+  }
+
+  // l'événement arrive sans id : le service attribue un id unique
+  addEvent(event: Omit<EventItem, 'id'>) {
+    const newId = Math.max(0, ...this._events().map((e) => e.id)) + 1;
+    const created: EventItem = { ...event, id: newId };
+    this._events.update((list) => [...list, created]);
+    return created;
+  }
+
+  deleteEvent(id: number) {
+    this._events.update((list) => list.filter((e) => e.id !== id));
+    // on retire aussi l'id des favoris s'il y était
+    this._favorites.update((ids) => ids.filter((x) => x !== id));
+  }
+
+  isFavorite(id: number) {
+    return this._favorites().includes(id);
+  }
+
+  toggleFavorite(id: number) {
+    this._favorites.update((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+  }
+}

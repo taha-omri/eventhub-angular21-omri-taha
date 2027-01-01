@@ -7,15 +7,15 @@
 
   <div class="stats">
     <div class="stat">
-      <strong>{{ events().length }}</strong>
+      <strong>{{ eventService.eventCount() }}</strong>
       <span class="label">événements</span>
     </div>
     <div class="stat">
-      <strong>{{ freeCount() }}</strong>
+      <strong>{{ eventService.freeEventCount() }}</strong>
       <span class="label">gratuits</span>
     </div>
     <div class="stat highlight">
-      <strong>{{ favoritesCount() }}</strong>
+      <strong>{{ eventService.favoriteCount() }}</strong>
       <span class="label">favori(s)</span>
     </div>
   </div>
@@ -31,7 +31,7 @@
         (click)="selectCategory(category)"
       >
         @if (category === 'Favoris') {
-          ♥ Favoris ({{ favoritesCount() }})
+          ♥ Favoris ({{ eventService.favoriteCount() }})
         } @else {
           {{ category }}
         }
@@ -45,8 +45,9 @@
   @for (event of filteredEvents(); track event.id) {
     <app-event-card
       [event]="event"
-      [isFavorite]="isFavorite(event.id)"
+      [isFavorite]="eventService.isFavorite(event.id)"
       (favoriteToggled)="toggleFavorite($event)"
+      (deleteRequested)="deleteEvent($event)"
     />
   } @empty {
     <div class="empty">

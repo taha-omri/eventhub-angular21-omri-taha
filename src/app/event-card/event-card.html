@@ -38,12 +38,15 @@
       <a class="btn" [routerLink]="['/events', event().id]">Voir les détails</a>
     </div>
 
-    <p class="fav-state" [class.on]="isFavorite()">
-      @if (isFavorite()) {
-        ♥ Dans vos favoris
-      } @else {
-        Pas encore en favori
-      }
-    </p>
+    <div class="card-bottom">
+      <p class="fav-state" [class.on]="isFavorite()">
+        @if (isFavorite()) {
+          ♥ Dans vos favoris
+        } @else {
+          Pas encore en favori
+        }
+      </p>
+      <button type="button" class="delete-btn label" (click)="onDelete()">Supprimer</button>
+    </div>
   </div>
 </article>

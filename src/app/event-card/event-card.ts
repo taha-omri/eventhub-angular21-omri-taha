@@ -16,8 +16,13 @@ export class EventCard {
 
   // Enfant -> parent : on prévient EventList avec l'id de l'événement cliqué
   favoriteToggled = output<number>();
+  deleteRequested = output<number>();
 
   onToggleFavorite() {
     this.favoriteToggled.emit(this.event().id);
+  }
+
+  onDelete() {
+    this.deleteRequested.emit(this.event().id);
   }
 }
