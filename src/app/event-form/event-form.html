@@ -1,0 +1,104 @@
+<a class="btn-ghost" routerLink="/events">← Retour à la liste</a>
+
+<section class="form-page">
+  <div class="form-card">
+    <p class="label kicker">Nouvel événement</p>
+    <h1>Ajouter un événement</h1>
+
+    <form [formGroup]="eventForm" (ngSubmit)="addEvent()" novalidate>
+      <div class="field">
+        <label class="label" for="title">Titre</label>
+        <input id="title" type="text" formControlName="title" placeholder="Ex. Atelier Git et GitHub" />
+        @if (title?.invalid && title?.touched) {
+          @if (title?.errors?.['required']) {
+            <p class="error">Le titre est obligatoire.</p>
+          }
+          @if (title?.errors?.['minlength']) {
+            <p class="error">Le titre doit contenir au moins 5 caractères.</p>
+          }
+          @if (title?.errors?.['maxlength']) {
+            <p class="error">Le titre ne doit pas dépasser 50 caractères.</p>
+          }
+        }
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="category">Catégorie</label>
+          <select id="category" formControlName="category">
+            <option value="" disabled>Choisir une catégorie</option>
+            @for (c of categories; track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+          @if (category?.invalid && category?.touched) {
+            <p class="error">La catégorie est obligatoire.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="label" for="date">Date</label>
+          <input id="date" type="date" formControlName="date" />
+          @if (date?.invalid && date?.touched) {
+            <p class="error">La date est obligatoire.</p>
+          }
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="place">Lieu</label>
+          <input id="place" type="text" formControlName="place" placeholder="Ex. Amphi A" />
+          @if (place?.invalid && place?.touched) {
+            @if (place?.errors?.['required']) {
+              <p class="error">Le lieu est obligatoire.</p>
+            }
+            @if (place?.errors?.['minlength']) {
+              <p class="error">Le lieu doit contenir au moins 3 caractères.</p>
+            }
+          }
+        </div>
+
+        <div class="field">
+          <label class="label" for="price">Prix (TND)</label>
+          <input id="price" type="number" formControlName="price" min="0" />
+          @if (price?.invalid && price?.touched) {
+            @if (price?.errors?.['required']) {
+              <p class="error">Le prix est obligatoire (0 pour un événement gratuit).</p>
+            }
+            @if (price?.errors?.['min']) {
+              <p class="error">Le prix ne peut pas être négatif.</p>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="imageUrl">Image (facultatif)</label>
+        <input id="imageUrl" type="text" formControlName="imageUrl" placeholder="Ex. images/angular.svg" />
+      </div>
+
+      <div class="field">
+        <label class="label" for="description">Description</label>
+        <textarea id="description" rows="4" formControlName="description" placeholder="Au moins 20 caractères"></textarea>
+        @if (description?.invalid && description?.touched) {
+          @if (description?.errors?.['required']) {
+            <p class="error">La description est obligatoire.</p>
+          }
+          @if (description?.errors?.['minlength']) {
+            <p class="error">La description doit contenir au moins 20 caractères.</p>
+          }
+        }
+      </div>
+
+      <button type="submit" class="btn" [disabled]="!isValid()">Ajouter l'événement</button>
+    </form>
+  </div>
+
+  <!-- valeur et statut affichés en direct grâce à toSignal() -->
+  <aside class="live">
+    <p class="label kicker">En direct</p>
+    <p class="status" [class.valid]="isValid()">Statut : {{ formStatus() }}</p>
+    <pre>{{ formValue() | json }}</pre>
+  </aside>
+</section>

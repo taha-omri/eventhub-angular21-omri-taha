@@ -6,7 +6,8 @@
     </a>
 
     <nav>
-      <a class="label" routerLink="/events" routerLinkActive="active">Événements</a>
+      <a class="label" routerLink="/events" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Événements</a>
+      <a class="label" routerLink="/events/add" routerLinkActive="active">Ajouter un événement</a>
       <a class="label" routerLink="/about" routerLinkActive="active">À propos</a>
     </nav>
   </div>

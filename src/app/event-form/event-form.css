@@ -1,0 +1,127 @@
+.form-page {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: start;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.form-card,
+.live {
+  padding: 32px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--brand-dark);
+}
+
+h1 {
+  margin: 6px 0 24px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brand-dark);
+}
+
+/* Angular ajoute ng-invalid et ng-touched aux champs : on s'en sert pour colorer la bordure */
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border-color: var(--brand);
+}
+
+.error {
+  margin: 6px 0 0;
+  color: var(--brand);
+  font-size: 0.85rem;
+}
+
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.live {
+  position: sticky;
+  top: 96px;
+}
+
+.status {
+  margin: 8px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.status.valid {
+  color: var(--green);
+}
+
+pre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 860px) {
+  .form-page,
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .live {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-card,
+  .live {
+    padding: 22px;
+  }
+}
